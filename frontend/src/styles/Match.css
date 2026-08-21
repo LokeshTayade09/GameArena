@@ -1,0 +1,245 @@
+/* Matches Page */
+.matches-container {
+  padding: 3rem 0;
+  min-height: calc(100vh - 72px);
+}
+
+.matches-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* Esports Match Card */
+.match-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-neon-cyan);
+  border-radius: 8px;
+  padding: 1.5rem 2rem;
+  transition: var(--transition-normal);
+  position: relative;
+}
+
+.match-card:hover {
+  border-color: var(--accent-cyan);
+  box-shadow: 0 0 12px rgba(0, 243, 255, 0.2);
+}
+
+.match-card-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+  padding-bottom: 0.5rem;
+}
+
+.match-card-tournament {
+  font-family: 'Orbitron', sans-serif;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.match-card-round {
+  color: var(--accent-cyan);
+  font-family: 'Orbitron', sans-serif;
+}
+
+.matchup-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 0;
+}
+
+.matchup-team {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.matchup-team.team-a {
+  justify-content: flex-end;
+  text-align: right;
+}
+
+.matchup-team.team-b {
+  justify-content: flex-start;
+  text-align: left;
+}
+
+.matchup-logo {
+  width: 60px;
+  height: 60px;
+  border-radius: 6px;
+  object-fit: cover;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: var(--bg-oled);
+}
+
+.matchup-name-tag {
+  display: flex;
+  flex-direction: column;
+}
+
+.matchup-name {
+  font-size: 1.2rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.matchup-tag {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+/* VS and Score node */
+.matchup-vs-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 2rem;
+  min-width: 150px;
+}
+
+.matchup-vs {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 1rem;
+  font-weight: 900;
+  color: var(--accent-pink);
+  text-shadow: 0 0 5px rgba(255, 0, 127, 0.5);
+  margin-bottom: 0.25rem;
+}
+
+.matchup-scores {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  color: var(--text-primary);
+  margin-bottom: 0.25rem;
+  display: flex;
+  gap: 0.5rem;
+  justify-content: center;
+  text-indent: 0.2em; /* align center correctly due to letter spacing */
+}
+
+.matchup-scores span.winner {
+  color: var(--accent-green);
+  text-shadow: 0 0 10px rgba(57, 255, 20, 0.4);
+}
+
+.matchup-schedule {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+/* Match Action Buttons */
+.match-card-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+  margin-top: 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.03);
+  padding-top: 1rem;
+}
+
+/* Match Details / Submit Modal/Section */
+.match-detail-card {
+  max-width: 600px;
+  margin: 3rem auto;
+}
+
+.score-submit-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  margin: 2rem 0;
+}
+
+.team-score-input {
+  text-align: center;
+}
+
+.team-score-input label {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  display: block;
+  margin-bottom: 0.75rem;
+}
+
+.team-score-input input {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: var(--accent-cyan);
+  background: var(--bg-oled);
+  border: 1px solid var(--border-neon-cyan);
+  width: 100px;
+  height: 80px;
+  text-align: center;
+  border-radius: 8px;
+}
+
+.team-score-input input:focus {
+  border-color: var(--accent-cyan);
+  box-shadow: 0 0 10px rgba(0, 243, 255, 0.4);
+}
+
+/* Live indicators */
+.live-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--accent-pink);
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.live-dot {
+  width: 8px;
+  height: 8px;
+  background-color: var(--accent-pink);
+  border-radius: 50%;
+  box-shadow: 0 0 8px var(--accent-pink);
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0% { transform: scale(0.9); opacity: 0.5; }
+  50% { transform: scale(1.2); opacity: 1; box-shadow: 0 0 12px var(--accent-pink); }
+  100% { transform: scale(0.9); opacity: 0.5; }
+}
+
+@media (max-width: 768px) {
+  .matchup-container {
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+  
+  .matchup-team.team-a {
+    justify-content: center;
+    text-align: center;
+    width: 100%;
+  }
+
+  .matchup-team.team-b {
+    justify-content: center;
+    text-align: center;
+    width: 100%;
+  }
+
+  .matchup-vs-container {
+    padding: 1rem 0;
+  }
+}
